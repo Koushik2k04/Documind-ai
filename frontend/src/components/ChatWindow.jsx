@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Brain, History, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import ChatInput from './ChatInput'
@@ -25,6 +26,11 @@ export default function ChatWindow({
   error,
 }) {
   const prefersReducedMotion = useReducedMotion()
+  const bottomRef = useRef(null)
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [chat.length, asking])
 
   return (
     <section className="dm-chat-panel" aria-label="AI Document Assistant">
@@ -169,6 +175,7 @@ export default function ChatWindow({
             )}
           </div>
         )}
+        <div ref={bottomRef} />
       </div>
 
       <ChatInput

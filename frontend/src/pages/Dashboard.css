@@ -139,15 +139,21 @@
 /* Workspace Grid */
 .dm-workspace-grid {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
   gap: 1.35rem;
   align-items: start;
+}
+
+.dm-workspace-grid > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dm-left-col {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  min-width: 0;
 }
 
 .dm-spin {
