@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 from ..config import settings
 from ..database import Chunk, Document, get_db
 from ..services import rag_service as rag
+from ..services.chunking_service import count_tokens
 from ..services.document_extraction_service import ALLOWED, extract
 from .auth import current_user
 
@@ -160,10 +161,47 @@ def delete_document(doc_id: int, user=Depends(current_user), db=Depends(get_db))
 def processing_details(doc_id: int, user=Depends(current_user), db=Depends(get_db)):
     doc = owned(db, doc_id, user)
     chunks = list(db.scalars(select(Chunk).where(Chunk.document_id == doc.id).order_by(Chunk.chunk_index)))
+
+    dirty = False
+    for c in chunks:
+        if (not c.token_count) and c.chunk_text:
+            c.token_count = count_tokens(c.chunk_text, rag.model.tokenizer)
+            dirty = True
+
+    index = rag.load(user.id)
+    faiss_total = int(index.ntotal) if index is not None else 0
+
+    if doc.processing_status == "completed" and chunks:
+        if not doc.extracted_text_length:
+            doc.extracted_text_length = sum(len(c.chunk_text or "") for c in chunks)
+            dirty = True
+        if not doc.unit_count:
+            doc.unit_count = len({
+                c.page_number or c.slide_number or c.sheet_name
+                for c in chunks
+                if c.page_number or c.slide_number or c.sheet_name
+            }) or 1
+            dirty = True
+        for attr in ("extraction_status", "chunking_status", "embedding_status", "indexing_status"):
+            if getattr(doc, attr) in (None, "pending"):
+                setattr(doc, attr, "completed")
+                dirty = True
+        if faiss_total > 0:
+            for c in chunks:
+                if c.embedding_status in (None, "pending"):
+                    c.embedding_status = "completed"
+                    dirty = True
+                if not c.indexed_in_faiss:
+                    c.indexed_in_faiss = True
+                    dirty = True
+
+    if dirty:
+        db.commit()
+
     token_counts = [c.token_count or 0 for c in chunks]
     embedded_count = sum(1 for c in chunks if c.embedding_status == "completed")
     failed_embed_count = sum(1 for c in chunks if c.embedding_status == "failed")
-    indexed_count = sum(1 for c in chunks if c.indexed_in_faiss)
+    indexed_count = sum(1 for c in chunks if c.indexed_in_faiss) if faiss_total > 0 else 0
 
     return {
         "document": {

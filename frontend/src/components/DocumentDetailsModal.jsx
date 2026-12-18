@@ -184,7 +184,7 @@ export default function DocumentDetailsModal({ doc, onClose, onReprocessed }) {
                           </button>
                         </div>
                       </div>
-                      <div style={{ fontSize: '0.84rem', color: '#334155', whiteSpace: 'pre-wrap' }}>
+                      <div style={{ fontSize: '0.86rem', color: '#e2e8f0', lineHeight: 1.55, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
                         {isExpanded || c.chunk_text.length <= 220
                           ? c.chunk_text
                           : `${c.chunk_text.slice(0, 220)}…`}
