@@ -1,0 +1,69 @@
+.dm-chat-input-wrap {
+  padding: 0.9rem 1.25rem 1.1rem;
+  border-top: 1px solid rgba(118, 87, 255, 0.22);
+  background: rgba(8, 11, 26, 0.6);
+}
+
+.dm-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  background: rgba(16, 22, 51, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0.55rem 0.65rem 0.55rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dm-chat-form:focus-within {
+  border-color: #37d5ff;
+  box-shadow: 0 0 0 3px rgba(55, 213, 255, 0.16);
+}
+
+.dm-chat-form textarea {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  resize: none;
+  font: inherit;
+  font-size: 0.93rem;
+  color: #f8faff;
+  min-height: 40px;
+  max-height: 140px;
+  padding: 0.3rem 0;
+}
+
+.dm-chat-form textarea::placeholder {
+  color: #6d7799;
+}
+
+.dm-chat-form textarea:focus {
+  outline: none;
+}
+
+.dm-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(135deg, #7657ff 0%, #3478ff 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dm-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dm-input-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: #aab4d0;
+}

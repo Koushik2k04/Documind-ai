@@ -1,0 +1,254 @@
+.dm-dashboard {
+  position: relative;
+  min-height: 100vh;
+  background: #080b1a;
+  color: #f8faff;
+  overflow-x: hidden;
+}
+
+.dm-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* Welcome Section */
+.dm-welcome {
+  background: rgba(16, 22, 51, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(118, 87, 255, 0.35);
+  color: #f8faff;
+  border-radius: 18px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.dm-welcome-content h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #f8faff 0%, #37d5ff 55%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dm-welcome-content p {
+  margin: 0;
+  color: #aab4d0;
+  font-size: 0.96rem;
+  max-width: 580px;
+}
+
+.dm-welcome-visual {
+  position: relative;
+  width: 130px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dm-welcome-orb {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7657ff 0%, #3478ff 60%, #37d5ff 100%);
+  box-shadow: 0 0 36px rgba(118, 87, 255, 0.65);
+}
+
+.dm-float-doc {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(55, 213, 255, 0.35);
+  color: #37d5ff;
+}
+
+.dm-float-doc-1 { top: 2px; left: 2px; }
+.dm-float-doc-2 { bottom: 4px; left: 6px; }
+.dm-float-doc-3 { top: 10px; right: 0; }
+
+/* Statistics Grid */
+.dm-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dm-stat-card {
+  background: rgba(16, 22, 51, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(118, 87, 255, 0.25);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.dm-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dm-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #f8faff;
+  line-height: 1.1;
+}
+
+.dm-stat-label {
+  font-size: 0.8rem;
+  color: #aab4d0;
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+
+/* Workspace Grid */
+.dm-workspace-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.dm-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dm-spin {
+  animation: dmSpin 1s linear infinite;
+}
+
+@keyframes dmSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toast & Modal */
+.dm-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+  background: rgba(16, 22, 51, 0.95);
+  border: 1px solid rgba(55, 213, 255, 0.4);
+  color: #f8faff;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.dm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(8, 11, 26, 0.76);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.dm-modal {
+  background: rgba(16, 22, 51, 0.94);
+  border: 1px solid rgba(118, 87, 255, 0.35);
+  color: #f8faff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+}
+
+.dm-modal h4 {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  color: #f8faff;
+}
+
+.dm-modal p {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #aab4d0;
+}
+
+.dm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.dm-modal-cancel {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8faff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dm-modal-confirm {
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  border: 0;
+  background: #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .dm-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dm-workspace-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .dm-welcome { padding: 1.25rem; }
+  .dm-welcome-visual { display: none; }
+  .dm-modal {
+    padding: 1.15rem;
+    max-width: 96vw;
+    max-height: 92dvh;
+  }
+}
+
+@media (max-width: 374px) {
+  .dm-stats-grid { grid-template-columns: 1fr; }
+}
